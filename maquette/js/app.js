@@ -203,9 +203,13 @@
     if (p.rects) setTimeout(() => {
       const out = {};
       p.rects.split('|').forEach(sel => {
-        const t = $(sel); if (!t) { out[sel] = null; return; }
-        const r = t.getBoundingClientRect();
-        out[sel] = [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)];
+        // « *sélecteur » : union de TOUS les éléments trouvés (ex. une colonne entière d'un tableau)
+        const all = sel.startsWith('*') ? [...document.querySelectorAll(sel.slice(1))] : [$(sel)].filter(Boolean);
+        if (!all.length) { out[sel] = null; return; }
+        const rs = all.map(el => el.getBoundingClientRect());
+        const x0 = Math.min(...rs.map(r => r.left)), y0 = Math.min(...rs.map(r => r.top));
+        const x1 = Math.max(...rs.map(r => r.right)), y1 = Math.max(...rs.map(r => r.bottom));
+        out[sel] = [Math.round(x0), Math.round(y0), Math.round(x1 - x0), Math.round(y1 - y0)];
       });
       document.documentElement.setAttribute('data-rects', JSON.stringify(out));
     }, 900 + clicks.length * 1100);

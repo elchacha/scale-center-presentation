@@ -179,7 +179,9 @@ section.present .rd-in { animation: rdRise .45s ease var(--d, 0s) forwards; }
 
 /* ── Bouton vue défilement / présentation ─────────────────────────────── */
 #view-toggle {
-  position: fixed; bottom: 16px; right: 16px; z-index: 9999;
+  /* En bas à GAUCHE : le coin bas-droit est pris par les flèches et le numéro de slide de Reveal
+     (le bouton les recouvrait — vu le 2026-12-08 sur le deck Scale Center). */
+  position: fixed; bottom: 14px; left: 14px; z-index: 9999;
   background: var(--rd-ink); color: #F1F5F9; border: none; border-radius: 8px;
   padding: 7px 13px; font-size: 13px; font-family: var(--rd-font); cursor: pointer;
   opacity: .75; transition: opacity .2s; display: flex; align-items: center; gap: 6px;
@@ -273,6 +275,35 @@ section.present .rd-in { animation: rdRise .45s ease var(--d, 0s) forwards; }
 .reveal .v-ice-mass { width: 76%; background: #fff; clip-path: polygon(0 0, 100% 0, 92% 100%, 8% 100%);
   padding: .6em 4em 1em; display: flex; flex-direction: column; gap: .35em; text-align: left; font-size: .85em; }
 .reveal .v-ice-mass small { display: block; color: var(--rd-muted); font-size: .8em; }
+/* Variante deux colonnes sous l'eau (6-8 éléments en deux familles, une animation par colonne) :
+   masse décalée à droite pour laisser lisible l'étiquette « ce qu'on ne voit pas » */
+.reveal .v-ice-mass.v-ice-2col { width: 80%; margin-left: 12%; display: grid; grid-template-columns: 1fr 1fr;
+  gap: .4em 1.4em; padding: .5em 2.6em .9em; font-size: .74em; clip-path: polygon(0 0, 100% 0, 96% 100%, 4% 100%); }
+.reveal .v-ice-col { display: flex; flex-direction: column; gap: .3em; }
+/* Renvoi vers la slide qui traite l'élément immergé : l'iceberg devient un sommaire */
+.reveal .v-ice-ref { float: right; margin-left: .6em; font-size: .72em; font-weight: 600; color: var(--rd-line);
+  background: var(--rd-soft); border-radius: 999px; padding: .05em .55em; white-space: nowrap; }
+.reveal .v-ice-head { font-size: .8em; font-weight: 700; text-transform: uppercase; letter-spacing: .06em;
+  color: var(--rd-line); border-bottom: 1px solid var(--rd-soft); padding-bottom: .15em; }
+
+/* Couloirs : une ligne par façon de faire, une colonne par étape (« d'habitude / ailleurs / chez nous »).
+   Nombre de colonnes : style="--lanes: 4" sur .v-lanes (5 par défaut). Cases : .mine (notre ligne),
+   .key (la différence à voir), .ko (le manque), .opt (prévu mais rarement fait : pointillés). */
+.reveal .v-lanes { display: grid; grid-template-columns: 7em repeat(var(--lanes, 5), 1fr); gap: .3em .4em;
+  font-size: .7em; margin-bottom: .5em; }
+.reveal .v-lane-head { text-align: center; font-weight: 700; text-transform: uppercase; letter-spacing: .05em;
+  font-size: .8em; color: var(--rd-muted); border-bottom: 2px solid #E2E8F0; padding-bottom: .15em; }
+.reveal .v-lane-label { display: flex; flex-direction: column; justify-content: center; text-align: left;
+  font-weight: 700; text-transform: uppercase; letter-spacing: .04em; font-size: .85em; color: var(--rd-muted); }
+.reveal .v-lane-label small { text-transform: none; letter-spacing: 0; font-weight: 400; font-size: .85em; }
+.reveal .v-lane-label.mine { color: var(--rd-core); }
+.reveal .v-lane-cell { background: #F1F5F9; border: 1px solid #E2E8F0; border-radius: 10px; padding: .45em .5em;
+  text-align: center; font-weight: 700; color: var(--rd-ink); }
+.reveal .v-lane-cell small { display: block; font-weight: 400; color: var(--rd-muted); font-size: .82em; margin-top: .15em; }
+.reveal .v-lane-cell.mine { background: var(--rd-soft); border-color: var(--rd-line); color: var(--rd-core); }
+.reveal .v-lane-cell.key { background: var(--rd-warn-soft); border: 2px solid var(--rd-warn); }
+.reveal .v-lane-cell.ko { background: var(--rd-ko-soft); border-color: var(--rd-ko); color: var(--rd-ko); }
+.reveal .v-lane-cell.opt { background: transparent; border: 2px dashed #94A3B8; color: var(--rd-muted); }
 
 /* Idée reçue → réalité */
 .reveal .v-myths { display: grid; grid-template-columns: repeat(2, 1fr); gap: .7em; }
@@ -302,6 +333,8 @@ section.present .rd-in { animation: rdRise .45s ease var(--d, 0s) forwards; }
 
 /* Cartes : seulement pour des éléments vraiment indépendants */
 .reveal .v-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(10em, 1fr)); gap: .7em; text-align: left; }
+/* Exactement 5 cartes : une seule rangée (sinon 4 + 1 orpheline à 1280 px) */
+.reveal .v-cards:has(> :nth-child(5):last-child) { grid-template-columns: repeat(5, 1fr); gap: .5em; font-size: .9em; }
 .reveal .v-card { background: var(--rd-soft); border-top: 5px solid var(--rd-line); border-radius: 12px; padding: .6em .8em; font-size: .85em; }
 .reveal .v-card .v-icon { font-size: 1.6em; display: block; }
 .reveal .v-card strong:first-of-type { display: block; color: var(--rd-core); font-size: 1.1em; margin: .2em 0; }
@@ -496,6 +529,12 @@ section.present .rd-in { animation: rdRise .45s ease var(--d, 0s) forwards; }
 
 .reveal .ring.ring-intro { opacity: 1; }
 .reveal .ring.ring-intro.gone { display: none; }
+/* Intro du match : le titre, puis chaque boxeur entre par son côté au clic */
+.reveal .ring .ring-title { position: absolute; left: 0; right: 0; top: .7em; text-align: center; font-size: .95em; font-weight: 800; color: #5a3e00; letter-spacing: .02em; }
+.reveal .ring .entre-gauche.visible { animation: ringEntreGauche .55s cubic-bezier(.2,1.3,.4,1) forwards; }
+.reveal .ring .entre-droite.visible { animation: ringEntreDroite .55s cubic-bezier(.2,1.3,.4,1) forwards; }
+@keyframes ringEntreGauche { from { opacity: 0; transform: translateX(-160px); } to { opacity: 1; transform: none; } }
+@keyframes ringEntreDroite { from { opacity: 0; transform: translateX(160px); } to { opacity: 1; transform: none; } }
 
 .reveal .note-pop.papy { z-index: 26; bottom: 2.2em; right: 4%; width: 36%; background: #fffbe6; color: #3e2c00; border-color: #f4b400; }
 .reveal .note-pop.papy { right: auto; left: 50%; transform: translateX(-50%); bottom: 2.4em; width: 56%; font-size: .48em; padding: .5em .9em; }
@@ -606,6 +645,17 @@ section.present .rd-in { animation: rdRise .45s ease var(--d, 0s) forwards; }
   padding: 6px 10px; font-size: .85em; font-style: italic; }
 @keyframes botBob { 50% { transform: translateY(-4px) rotate(-6deg); } }
 
+/* Slide « ecrans » : carte mentale Sketchy embarquée (img/sketch-ecrans.html, autonome, hors ligne) */
+/* La page affiche le dessin à sa taille naturelle (pas d'ajustement) : on rétrécit l'iframe puis on l'agrandit d'autant */
+.sk-frame { --sk: 1.3; display: block; width: calc(100% / var(--sk)); height: 255px; border: 0; border-radius: 8px;
+  transform: scale(var(--sk)); transform-origin: top left; margin-top: .4em; }
+
+/* Panneau Platform Events : repères 3-4 (le 8 433, les colonnes vides) allumés avec la bulle 🕵️ */
+.reveal #z-gov-pe .pe-late { opacity: 0; transition: opacity .4s ease; }
+.reveal #z-gov-pe:has(#n-pe.visible) .pe-late { opacity: 1; }
+/* Image réduite par max-height : le cadre épouse l'image, sinon les repères (en % du cadre) débordent */
+.reveal .shot:has(> img[style*="max-height"]) { width: fit-content; }
+
 </style>
 </head>
 <body>
@@ -662,6 +712,13 @@ section.present .rd-in { animation: rdRise .45s ease var(--d, 0s) forwards; }
 </div>
 <p class="v-caption fragment">Les Insights regardent <b>la semaine</b>, l'analyse zoome sur <b>30 minutes</b>.</p>
 <aside class="notes">Setup › Scale › Scale Center · c'est aussi l'ordre de la visite</aside>
+
+</section>
+<section id="ecrans" data-kicker="À quoi sert chaque écran">
+<p class="kicker">À quoi sert chaque écran</p>
+<h2>Une question → un écran</h2>
+<iframe class="sk-frame" data-src="img/sketch-ecrans.html" title="Carte mentale : la question à laquelle répond chaque écran de Scale Center"></iframe>
+<aside class="notes">Une question → un écran · lire 2-3 branches, pas les 10 · Performance Analysis et ApexGuru en avant : ce sont eux qui vont jusqu'au code</aside>
 
 </section>
 <section id="gratuit">
@@ -732,7 +789,7 @@ section.present .rd-in { animation: rdRise .45s ease var(--d, 0s) forwards; }
 <div class="tour">
   <div class="shots">
     <div class="shot" data-cap="act" style="--mh:330px"><img src="img/act.png"><span class="mk fragment" data-mk="1" data-fragment-index="1"></span><span class="mk fragment" data-mk="2" data-label="3" data-fragment-index="3"></span></div>
-    <div class="shot fragment pop" data-fragment-index="2" data-cap="act-agree" style="--mh:330px"><img src="img/act-agree.png"><span class="mk" data-mk="2" data-label="2"></span></div>
+    <div class="fragment fade-out" data-fragment-index="3"><div class="shot fragment pop" data-fragment-index="2" data-cap="act-agree" style="--mh:330px"><img src="img/act-agree.png"><span class="mk" data-mk="2" data-label="2"></span></div></div>
   </div>
   <ol class="legend">
     <li class="fragment" data-fragment-index="1"><b>1</b><span>« Enable Scale Center »</span></li>
@@ -1122,10 +1179,6 @@ section.present .rd-in { animation: rdRise .45s ease var(--d, 0s) forwards; }
 <p class="kicker">La visite · onglet</p>
 <h2>L'outil de 2026 contre l'ancêtre de 2013</h2>
 <p class="what">Même requête, deux réponses</p>
-<div class="tour" style="grid-template-columns:1fr 1fr">
-  <div id="th1" class="shots rd-hidden"><div class="shot" data-cap="db-qpa" style="--mh:300px"><img src="img/db-qpa.png"></div><p class="what" style="margin-top:.3em">🤖 Scale Center · Query Plan Analyzer <small>(2026, avec de l'IA)</small></p></div>
-  <div id="th2" class="shots rd-hidden"><div class="shot" data-cap="db-devc" style="--mh:300px"><img src="img/db-devc.png"></div><p class="what" style="margin-top:.3em">👴 Developer Console · Query Plan <small>(2013)</small></p></div>
-</div>
 
 <div id="z-qpa" class="rd-hidden zoom"><div class="zoom-head">🔍 🤖 <b>Scale Center</b> · Query Plan Analyzer</div>
   <div class="zoom-body"><div class="shot" data-cap="db-qpa"><img src="img/db-qpa.png"><span class="mk" data-mk="1"></span><span class="mk" data-mk="2"></span></div>
@@ -1135,9 +1188,10 @@ section.present .rd-in { animation: rdRise .45s ease var(--d, 0s) forwards; }
   <ol class="legend"><li><b>1</b><span>Le plan : <b>TableScan</b> sur 2,1 M lignes, coût 1,81</span></li><li class="key"><b>2</b><span>Le coupable, nommé : <code>Statut__c</code> non indexé</span></li></ol></div></div>
 
 <div id="ring0" class="ring ring-intro">
-  <div class="corner red"><div class="boxer">🤖</div><b>L'IA</b><small>Scale Center · 2026</small></div>
+  <div class="ring-title">Deux challengers vont s'affronter…</div>
+  <div id="c-ia" class="corner red rd-hidden entre-gauche"><div class="boxer">🤖</div><b>L'IA</b><small>Scale Center · 2026</small></div>
   <div class="vs">🥊</div>
-  <div class="corner blue"><div class="boxer">👴</div><b>Le senior</b><small>Developer Console · 2013</small></div>
+  <div id="c-senior" class="corner blue rd-hidden entre-droite"><div class="boxer">👴</div><b>Le senior</b><small>Developer Console · 2013</small></div>
 </div>
 <div id="ring" class="rd-hidden ring">
   <div class="corner red"><div class="boxer">🤖</div><b>L'IA</b><small>Scale Center · 2026</small><div class="punch">« Use selective queries »</div></div>
@@ -1147,15 +1201,17 @@ section.present .rd-in { animation: rdRise .45s ease var(--d, 0s) forwards; }
   <div id="ko-sub" class="rd-hidden ko-sub">Victoire du senior au 1er round. L'IA demande la revanche… en 2027.</div>
 </div>
 
-<span class="fragment rd-trigger" data-fragment-index="1" data-add-class="ring0:gone" data-show="z-qpa th1"></span>
-<span class="fragment rd-trigger" data-fragment-index="2" data-add-class="z-qpa:gone" data-show="z-devc th2"></span>
-<span class="fragment rd-trigger" data-fragment-index="3" data-add-class="z-devc:gone" data-show="ring"></span>
-<span class="fragment rd-trigger" data-fragment-index="4" data-show="ko ko-sub"></span>
+<span class="fragment rd-trigger" data-fragment-index="1" data-show="c-ia"></span>
+<span class="fragment rd-trigger" data-fragment-index="2" data-show="c-senior"></span>
+<span class="fragment rd-trigger" data-fragment-index="3" data-add-class="ring0:gone" data-show="z-qpa"></span>
+<span class="fragment rd-trigger" data-fragment-index="4" data-add-class="z-qpa:gone" data-show="z-devc"></span>
+<span class="fragment rd-trigger" data-fragment-index="5" data-add-class="z-devc:gone" data-show="ring"></span>
+<span class="fragment rd-trigger" data-fragment-index="6" data-show="ko ko-sub"></span>
 <div id="n-papy" class="rd-hidden note-pop papy">🧓 <strong>Vous ne comprenez pas ce que dit papy ?</strong><br>« <b>TableScan</b> · coût <b>1,81</b> · <code>Statut__c</code> <b>non indexé</b> »<br><br>Demandez à un LLM de vous le traduire : <b>ça, il sait le faire</b> 😉</div>
-<span class="fragment rd-trigger" data-fragment-index="5" data-show="n-papy"></span>
-<span class="fragment rd-trigger" data-fragment-index="6" data-add-class="ring:gone n-papy:gone"></span>
-<p class="v-caption fragment" data-fragment-index="6">Sérieusement : Scale Center trouve le suspect sur la vraie charge ; la Dev Console l'interroge.</p>
-<aside class="notes">Arrivée : les boxeurs · 1 : la réponse de l'IA (« Merci Captain Obvious ») · 2 : le plan de la Dev Console · 3 : le ring avec les coups · 4 : K.O. · 5 : popup « papy » · 6 : message sérieux. Si on vous demande la traduction : TableScan = Salesforce lit toute la table (2,1 M lignes) au lieu d'utiliser un index ; coût &gt; 1 = plus cher qu'un parcours complet, donc pas sélectif ; Statut__c n'a pas d'index, son filtre n'aide pas → filtre date ou index custom.</aside>
+<span class="fragment rd-trigger" data-fragment-index="7" data-show="n-papy"></span>
+<span class="fragment rd-trigger" data-fragment-index="8" data-add-class="ring:gone n-papy:gone"></span>
+<div class="v-box v-ok fragment" data-fragment-index="8" style="margin:3.2em auto 0;max-width:900px;font-size:1.05em">Sérieusement : Scale Center trouve le suspect sur la vraie charge ; la Dev Console l'interroge.</div>
+<aside class="notes">Arrivée : « Deux challengers vont s'affronter… » et le gant · 1 : l'IA entre · 2 : le senior entre · 3 : la réponse de l'IA (« Merci Captain Obvious ») · 4 : le plan de la Dev Console · 5 : le ring avec les coups · 6 : K.O. · 7 : popup « papy » · 8 : message sérieux. Si on vous demande la traduction : TableScan = Salesforce lit toute la table (2,1 M lignes) au lieu d'utiliser un index ; coût &gt; 1 = plus cher qu'un parcours complet, donc pas sélectif ; Statut__c n'a pas d'index, son filtre n'aide pas → filtre date ou index custom.</aside>
 
 </section>
 <section id="v-dep">
@@ -1245,8 +1301,8 @@ section.present .rd-in { animation: rdRise .45s ease var(--d, 0s) forwards; }
   <div class="zoom-body"><div class="shots" style="gap:.3em"><div class="shot" data-cap="gov-bulk2"><img src="img/gov-bulk2.png" style="max-height:300px"><span class="mk" data-mk="1"></span></div><div class="shot" data-cap="gov-bulkb"><img src="img/gov-bulkb.png" style="max-height:110px"><span class="mk" data-mk="1" data-label="2"></span></div></div>
   <ol class="legend"><li class="key"><b>1</b><span>Qui consomme ? Un <b>connecteur Data Cloud</b>, qui tourne en arrière-plan sans que personne y pense</span></li><li><b>2</b><span>Les jobs Dataloader : « <b>User Name not Available</b> ». On sait que ça consomme, pas toujours qui</span></li></ol></div></div>
 <div id="z-gov-pe" class="rd-hidden zoom"><div class="zoom-head">🔍 Panneau <b>High Volume Platform Events Published</b></div>
-  <div class="zoom-body"><div class="shot" data-cap="gov-pe"><img src="img/gov-pe.png" style="max-height:420px"><span class="mk" data-mk="1"></span><span class="mk" data-mk="2"></span></div>
-  <ol class="legend"><li><b>1</b><span>Les types d'événements publiés</span></li><li class="key"><b>2</b><span>Top Publishers : qui les publie ?</span></li></ol></div>
+  <div class="zoom-body"><div class="shot" data-cap="gov-pe"><img src="img/gov-pe.png" style="max-height:420px"><span class="mk" data-mk="1"></span><span class="mk" data-mk="2"></span><span class="mk pe-late mk-tr" data-mk="3"></span><span class="mk pe-late" data-mk="4"></span></div>
+  <ol class="legend"><li><b>1</b><span>Les types d'événements publiés</span></li><li><b>2</b><span>Top Publishers : qui les publie ?</span></li><li class="pe-late"><b>3</b><span>Le <b>8 433</b> : la première ligne</span></li><li class="key pe-late"><b>4</b><span>Namespace, Client ID : <b>vides</b>, aucun nom</span></li></ol></div>
   <div id="n-pe" class="rd-hidden note-pop pe">🕵️ <strong>Qui publie ces 8 433 événements ?</strong> Mystère : les colonnes Namespace et Client ID sont vides. À vous de mener l'enquête.</div></div>
 <span class="fragment rd-trigger" data-fragment-index="7" data-add-class="z-gov-conc:gone" data-show="z-gov-bulk"></span>
 <span class="fragment rd-trigger" data-fragment-index="8" data-add-class="z-gov-bulk:gone" data-show="z-gov-pe"></span>
@@ -1527,7 +1583,7 @@ section.present .rd-in { animation: rdRise .45s ease var(--d, 0s) forwards; }
 <section id="e2-verrou" data-kicker="Enquête 2 · Expliquer">
 <div class="process"><span class="done">Détecter</span><i>→</i><span class="done">Localiser</span><i>→</i><span class="on">Expliquer</span><i>→</i><span>Corriger</span><i>→</i><span>Vérifier</span></div>
 <div class="crumb">📍 Consolidated Report › <b>Row Lock</b></div>
-<h2>1 enregistrement, 418 personnes</h2>
+<h2>1 enregistrement, 418 conflits en 30 minutes</h2>
 <div class="tour">
   <div class="shots"><div class="shot" data-cap="cons-row" style="--mh:440px"><img src="img/cons-row.png"><span class="mk fragment" data-mk="1" data-label="1" data-fragment-index="1"></span><span class="mk fragment" data-mk="2" data-label="2" data-fragment-index="2"></span><span class="mk fragment" data-mk="3" data-label="3" data-fragment-index="3"></span></div></div>
   <div class="qa">
@@ -1714,7 +1770,7 @@ section.present .rd-in { animation: rdRise .45s ease var(--d, 0s) forwards; }
 </div>
 <div id="pop-hot" class="popup-overlay popup--tip popup--top-right" role="note">
   <button class="popup-close" data-close="pop-hot" title="Fermer" aria-label="Fermer">&#x2715;</button>
-  🔥 L'enregistrement le plus populaire de la mutuelle : 418 personnes ont voulu le modifier en même temps. Il a dit non 418 fois.
+  🔥 L'enregistrement le plus populaire de la mutuelle : une trentaine de personnes, 418 tentatives de modification en 30 minutes. Il a dit non 418 fois.
 </div>
 <div id="pop-1mn" class="popup-overlay popup--tip popup--bottom-right" role="note">
   <button class="popup-close" data-close="pop-1mn" title="Fermer" aria-label="Fermer">&#x2715;</button>
@@ -1792,6 +1848,15 @@ window.RD_REVEAL_OPTIONS = {"hash": true, "slideNumber": "c/t", "transition": "s
     RD.hidePopup(btn.getAttribute('data-close'));
   }, true);
 
+  // Clic sur une bulle repliée qui a une suite : la déroule (sans avancer la slide)
+  document.addEventListener('click', function (e) {
+    var pop = e.target.closest && e.target.closest('.popup-overlay.popup-visible:not(.expanded)');
+    if (!pop || !pop.querySelector('.popup-body')) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    RD.expandPopup(pop.id);
+  }, true);
+
   // ── Effets génériques pilotés par attributs ─────────────────────────────
   function toggleClass(list, cls, on) {
     ids(list).forEach(function (id) { var t = $(id); if (t) t.classList.toggle(cls, on); });
@@ -1823,8 +1888,9 @@ window.RD_REVEAL_OPTIONS = {"hash": true, "slideNumber": "c/t", "transition": "s
     var icon = $('view-toggle-icon'), label = $('view-toggle-label');
     var L = window.RD_LABELS || {};
     var scroll = false;
-    btn.addEventListener('click', function (e) {
-      e.stopImmediatePropagation();
+    // Même bascule au clic (bouton) et au clavier (touche V) : en vue défilement, tous les
+    // fragments sont affichés d'un coup (fragments:false) — pratique pour relire hors présentation.
+    function toggleView() {
       scroll = !scroll;
       RD.hideAllPopups();
       if (scroll) {
@@ -1834,7 +1900,12 @@ window.RD_REVEAL_OPTIONS = {"hash": true, "slideNumber": "c/t", "transition": "s
         Reveal.configure({ view: undefined, fragments: true });
         icon.textContent = '☰'; label.textContent = L.viewScroll || 'Défilement';
       }
+    }
+    btn.addEventListener('click', function (e) {
+      e.stopImmediatePropagation();
+      toggleView();
     });
+    Reveal.addKeyBinding({ keyCode: 86, key: 'V', description: 'Vue défilement : tout afficher / retour présentation' }, toggleView);
   }
 
   // ── Sommaire en vignettes texte (touche O) ──────────────────────────────
@@ -2894,15 +2965,27 @@ window.SC_MARKS = {
 ],
 "gov-pe": [
 [
-2.2,
+2.19,
 45.35,
-95.61,
+95.63,
 16.41
 ],
 [
-2.2,
+2.19,
 67.31,
-95.61,
+95.63,
+28.42
+],
+[
+41.96,
+71.71,
+22.73,
+4.01
+],
+[
+2.19,
+67.31,
+39.77,
 28.42
 ]
 ],
