@@ -9,13 +9,14 @@ Support de la session **Salesforce Scale Center** présentée au Developer Group
 | Dossier | Quoi |
 |---|---|
 | `deck/slides.html` | Les slides (Reveal.js, fonctionnent hors ligne) |
+| `noel/slides.html` | L'édition de Noël des slides, jouée au Developer Group (un seul fichier, hors ligne) |
 | `maquette/index.html` | La maquette interactive de Scale Center (HTML/JS, hors ligne) |
 
 ## Utilisation
 
 Ouvrir directement les fichiers dans un navigateur (Chrome ou Edge) : aucune installation, aucun serveur.
 
-**Slides** — `deck/slides.html`
+**Slides** — `deck/slides.html` ou `noel/slides.html`
 - `→` / `←` ou espace : avancer / reculer (beaucoup d'éléments apparaissent au clic)
 - `O` : sommaire en vignettes
 - `S` : vue présentateur (notes)
